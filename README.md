@@ -46,6 +46,7 @@ Run AI button becomes meaningful
 
 /frontend/src/assets/ui-connected.png
 
+
 3️⃣ Prompt Sent & AI Response Received
 
 User types prompt (example: what is ai)
@@ -58,7 +59,8 @@ Save button enabled
 
 📷 Image file:
 
-frontend/src/assets/ui-ai-response.png
+![AI Response](frontend/src/assets/ui-ai-response.png)
+
 
 🛠️ Technologies Used
 Frontend
