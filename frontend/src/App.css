@@ -1,0 +1,25 @@
+.node-box {
+  width: 260px;
+  padding: 12px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+.node-box textarea {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.response-box {
+  min-height: 80px;
+  background: #f3f4f6;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+.warning {
+  font-size: 12px;
+  color: red;
+}
