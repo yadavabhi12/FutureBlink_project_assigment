@@ -58,7 +58,7 @@ Save button enabled
 
 📷 Image file:
 
-/frontend/src/assets/ui-ai-response.png
+frontend/src/assets/ui-ai-response.png
 
 🛠️ Technologies Used
 Frontend
