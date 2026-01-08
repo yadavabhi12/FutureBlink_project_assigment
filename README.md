@@ -31,8 +31,9 @@ AI Response node visible
 Warning message: “Connect to output node”
 
 📷 Image file:
+![AI Response](frontend/src/assets/ui-not-connected.png)
 
-/frontend/src/assets/ui-not-connected.png
+
 
 2️⃣ Nodes Connected (Flow Established)
 
@@ -44,7 +45,9 @@ Run AI button becomes meaningful
 
 📷 Image file:
 
-/frontend/src/assets/ui-connected.png
+
+![AI Response](frontend/src/assets/ui-connected.png)
+
 
 
 3️⃣ Prompt Sent & AI Response Received
