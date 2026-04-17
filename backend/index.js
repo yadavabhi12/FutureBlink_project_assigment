@@ -23,37 +23,72 @@ app.get('/', (req, res) => {
 
 
 
-app.post('/response',async(req,res)=>{
-    
- try{
-  if(!process.env.GOOGLE_API_KEY) {
-    throw new Error("Missing GOOGLE_API_KEY environment variable");
-  }
-    
-  const {prompt} = req.body;
-  const ai = new GoogleGenAI(process.env.GOOGLE_API_KEY);
-   const response = await ai.models.generateContent({
-     model: "gemini-2.5-flash",
-     contents: prompt,
-      config: {
-      systemInstruction: "your smart assistant always given response short .and your write any promt mention more details then  you given more detailed response.",
+app.post("/response", async (req, res) => {
+  try {
+    // ✅ Check API key
+    if (!process.env.GOOGLE_API_KEY) {
+      throw new Error("Missing GOOGLE_API_KEY environment variable");
     }
-   });
-  if(!prompt){
-    return res.status(400).send("Prompt is required");
+
+    const { prompt } = req.body;
+
+    // ✅ Validate input FIRST
+    if (!prompt) {
+      return res.status(400).json({ error: "Prompt is required" });
+    }
+
+    const ai = new GoogleGenAI({
+      apiKey: process.env.GOOGLE_API_KEY,
+    });
+
+    // ✅ SYSTEM PROMPT (your improved version)
+    const systemInstruction = `
+You are an intelligent AI assistant designed to generate clean, structured, and UI-friendly responses.
+
+Instructions:
+- Always return responses in well-structured HTML.
+- Use tags like <h1>, <h2>, <p>, <ul>, <li>, <table>, <tr>, <td>, <strong>.
+- Do NOT return plain text.
+- Do NOT combine everything into a single paragraph.
+- Use headings and spacing for readability.
+- Use tables for comparisons.
+- Keep responses short unless user asks for detailed explanation.
+- Wrap code inside <pre><code> blocks.
+- Output must be directly usable in frontend UI.
+`;
+
+    // ✅ Gemini API Call
+    const response = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: [
+        {
+          role: "user",
+          parts: [{ text: prompt }],
+        },
+      ],
+      systemInstruction: {
+        parts: [{ text: systemInstruction }],
+      },
+    });
+
+    // ✅ Safe response extraction
+    const result =
+      response?.candidates?.[0]?.content?.parts?.[0]?.text || "No response";
+
+    res.json({
+      success: true,
+      response: result,
+    });
+
+  } catch (err) {
+    console.error("Error:", err.message);
+
+    res.status(500).json({
+      success: false,
+      error: "Error generating content",
+    });
   }
-   
-
-   res.send({response:response.candidates[0].content.parts,prompt:"what is india"});
- }
- catch(err){
-    console.error(err);
-    res.status(500).send("Error generating content");
- }
-   
-
-  })
-
+});
 
 
 
